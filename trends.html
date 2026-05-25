@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Trend Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- navbar comes from layout.js -->
+  <div id="navbar"></div>
+
+  <main class="app-shell">
+    <section class="content-area">
+      <!-- trend page title -->
+      <div class="page-title">
+        <div>
+          <p class="eyebrow">Analysis</p>
+          <h1>Price Trend Analysis</h1>
+        </div>
+      </div>
+
+      <!-- crop selector -->
+      <div class="toolbar chart-toolbar">
+        <label for="trendCropSelect">Select crop</label>
+        <select id="trendCropSelect"></select>
+      </div>
+
+      <!-- price change banner -->
+      <div class="trend-banner" id="trendBanner">
+        <div class="trend-banner-icon" id="trendIcon">
+          <span class="trend-arrow-up">&#9650;</span>
+          <span class="trend-arrow-down hidden">&#9660;</span>
+        </div>
+        <div class="trend-banner-details">
+          <span class="trend-banner-label" id="trendBannerLabel">Select a crop</span>
+          <span class="trend-banner-value" id="trendBannerValue">--</span>
+          <span class="trend-banner-sub" id="trendBannerSub">to view price movement</span>
+        </div>
+      </div>
+
+      <!-- stats cards row -->
+      <div class="trend-stats-grid" id="trendStats">
+        <article class="trend-stat-card">
+          <span class="trend-stat-label">Opening</span>
+          <span class="trend-stat-value" id="statOpen">--</span>
+        </article>
+        <article class="trend-stat-card">
+          <span class="trend-stat-label">Closing</span>
+          <span class="trend-stat-value" id="statClose">--</span>
+        </article>
+        <article class="trend-stat-card trend-stat-highlight">
+          <span class="trend-stat-label">Change</span>
+          <span class="trend-stat-value" id="statChange">--</span>
+        </article>
+        <article class="trend-stat-card">
+          <span class="trend-stat-label">Highest</span>
+          <span class="trend-stat-value" id="statHigh">--</span>
+        </article>
+        <article class="trend-stat-card">
+          <span class="trend-stat-label">Lowest</span>
+          <span class="trend-stat-value" id="statLow">--</span>
+        </article>
+        <article class="trend-stat-card">
+          <span class="trend-stat-label">Average</span>
+          <span class="trend-stat-value" id="statAvg">--</span>
+        </article>
+      </div>
+
+      <!-- line chart area -->
+      <div class="chart-card tall">
+        <canvas id="trendChart" aria-label="Price trend line chart"></canvas>
+      </div>
+
+      <!-- price data table -->
+      <div class="trend-table-wrapper" id="trendTableWrapper">
+        <div class="trend-table-header">
+          <h3>Price History</h3>
+          <span class="trend-table-count" id="tableCount">0 records</span>
+        </div>
+        <div class="table-card">
+          <table class="trend-data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Price (Rs/kg)</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody id="trendTableBody">
+              <tr><td colspan="3" class="empty-state">Select a crop to view price history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- trend summary section -->
+      <div class="trend-summary-card" id="trendSummaryCard">
+        <div class="trend-summary-header">
+          <span class="trend-summary-icon">&#128202;</span>
+          <h2 id="trendSummaryTitle">Trend Summary</h2>
+        </div>
+        <p id="trendSummary">Select a crop to view market price movement and detailed analysis.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer comes from layout.js -->
+  <div id="footer"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/chart-lite.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/trends.js"></script>
+</body>
+</html>

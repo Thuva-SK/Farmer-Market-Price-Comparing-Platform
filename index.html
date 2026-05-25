@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Market Price Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- common navbar is loaded from layout.js -->
+  <div id="navbar"></div>
+
+  <main>
+    <!-- home hero section -->
+    <section class="hero">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Sri Lankan Agriculture Price Intelligence</p>
+        <h1>Farmer Market Price Dashboard</h1>
+        <p class="hero-text">A modern market information platform for checking daily crop prices, comparing district demand, reviewing trends, and supporting smarter selling decisions.</p>
+        <div class="hero-meta">
+          <span>Live-style dashboard</span>
+          <span>District comparison</span>
+          <span>Price trend charts</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="dashboard.html">View Crop Prices</a>
+          <a class="btn secondary" href="comparison.html">Compare Districts</a>
+        </div>
+      </div>
+
+      <div class="hero-panel reveal delay-1">
+        <div class="market-card">
+          <span class="market-icon">Rs</span>
+          <div>
+            <strong>Market Price Monitor</strong>
+            <p>Daily price signals for vegetables, fruits, grains, and spices.</p>
+          </div>
+        </div>
+        <div class="mini-chart">
+          <span class="bar-1"></span>
+          <span class="bar-2"></span>
+          <span class="bar-3"></span>
+          <span class="bar-4"></span>
+          <span class="bar-5"></span>
+          <span class="bar-6"></span>
+        </div>
+        <div class="price-strip">
+          <span>Tomato</span>
+          <strong>Rs. 310/kg</strong>
+        </div>
+        <div class="price-strip">
+          <span>Carrot</span>
+          <strong>Rs. 260/kg</strong>
+        </div>
+        <div class="district-chips">
+          <span>Colombo</span>
+          <span>Kandy</span>
+          <span>Jaffna</span>
+          <span>Dambulla</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- main statistics -->
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Market Overview</p>
+        <h2>Professional dashboard tools for crop price decisions</h2>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card reveal">
+          <span class="stat-number" data-count="8">0</span>
+          <span>Tracked crops</span>
+        </article>
+        <article class="stat-card reveal delay-1">
+          <span class="stat-number" data-count="9">0</span>
+          <span>Districts</span>
+        </article>
+        <article class="stat-card reveal delay-2">
+          <span class="stat-number" data-count="24">0</span>
+          <span>Market records</span>
+        </article>
+        <article class="stat-card reveal delay-3">
+          <span class="stat-number" data-count="5">0</span>
+          <span>Core modules</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- website modules -->
+    <section class="section tinted">
+      <div class="section-heading">
+        <p class="eyebrow">Platform Modules</p>
+        <h2>Everything a farmer needs in one simple interface</h2>
+      </div>
+      <div class="card-grid">
+        <a class="feature-card" href="dashboard.html">
+          <span class="feature-icon">DB</span>
+          <h3>Crop Price Dashboard</h3>
+          <p>Search, filter, and review district crop prices in a responsive table.</p>
+        </a>
+        <a class="feature-card" href="comparison.html">
+          <span class="feature-icon">CP</span>
+          <h3>District Comparison</h3>
+          <p>Select a crop and compare prices across districts using a bar chart.</p>
+        </a>
+        <a class="feature-card" href="trends.html">
+          <span class="feature-icon">TR</span>
+          <h3>Trend Analysis</h3>
+          <p>Study historical movement with interactive price trend charts.</p>
+        </a>
+        <a class="feature-card" href="tips.html">
+          <span class="feature-icon">TP</span>
+          <h3>Farmer Tips</h3>
+          <p>Read practical selling, storage, and planning tips for local farmers.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- price decision support area -->
+    <section class="section">
+      <div class="website-preview">
+        <div class="preview-copy">
+          <p class="eyebrow">Decision Support</p>
+          <h2>From price record to selling decision</h2>
+          <p>The platform presents crop prices in a clean dashboard format, then turns the same data into visual comparisons and trend insights. Farmers can quickly identify high-value districts and plan market timing.</p>
+          <a class="btn primary" href="trends.html">Analyze Trends</a>
+        </div>
+        <div class="preview-table">
+          <div class="preview-row header">
+            <span>Crop</span>
+            <span>District</span>
+            <span>Price</span>
+          </div>
+          <div class="preview-row">
+            <span>Chilli</span>
+            <span>Jaffna</span>
+            <strong>Rs. 760</strong>
+          </div>
+          <div class="preview-row">
+            <span>Mango</span>
+            <span>Colombo</span>
+            <strong>Rs. 310</strong>
+          </div>
+          <div class="preview-row">
+            <span>Rice</span>
+            <span>Polonnaruwa</span>
+            <strong>Rs. 150</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- final call to action -->
+    <section class="section">
+      <div class="feature-band">
+        <div>
+          <p class="eyebrow">Market Management</p>
+          <h2>Reliable access to crop price information</h2>
+          <p>Farmers and market coordinators can review prices, compare selling locations, and keep crop records organized from one easy-to-use dashboard.</p>
+        </div>
+        <a class="btn primary" href="dashboard.html">Open Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- common footer is loaded from layout.js -->
+  <div id="footer"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+</body>
+</html>
