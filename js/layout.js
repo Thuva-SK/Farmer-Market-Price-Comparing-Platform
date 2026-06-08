@@ -5,15 +5,11 @@
   console.log("layout.js loaded");
 
   // work out which page we are on so we can highlight the right nav link
+  // work out which page we are on so we can highlight the right nav link
   function currentPage() {
     var path = window.location.pathname;
     var parts = path.split("/");
     var page = parts[parts.length - 1];
-
-    // check if we are in the admin folder
-    if (path.indexOf("/admin/") != -1) {
-      return "admin/";
-    }
 
     if (page == "") {
       return "index.html";
@@ -21,11 +17,8 @@
     return page;
   }
 
-  // if we are in the admin folder, links need to go up one level
+  // since all pages are now at the root level, no base path adjustment is needed
   function basePath() {
-    if (currentPage() == "admin/") {
-      return "../";
-    }
     return "";
   }
 

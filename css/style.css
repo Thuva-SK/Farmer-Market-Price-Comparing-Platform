@@ -734,6 +734,10 @@ tr:hover td {
   gap: 22px;
 }
 
+.admin-layout > * {
+  min-width: 0;
+}
+
 .form-card {
   padding: 24px;
 }
@@ -1121,7 +1125,7 @@ tr:hover td {
 }
 
 /* responsive */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .trend-stats-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1165,7 +1169,8 @@ tr:hover td {
 
 /* search bar and filter for admin table */
 .admin-search {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 180px 180px 100px;
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -1240,12 +1245,13 @@ tr:hover td {
   transform: translateY(-1px);
 }
 
-@media (max-width: 620px) {
+@media (max-width: 768px) {
   .admin-search {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
-  .filter-select {
+  .filter-select,
+  .filter-clear-btn {
     width: 100%;
     min-width: 0;
   }
@@ -1274,6 +1280,8 @@ tr:hover td {
 .pagination-buttons {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
 }
 
@@ -1338,7 +1346,7 @@ tr:hover td {
 }
 
 /* tablet screens */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .nav-toggle {
     display: block;
   }
@@ -1453,3 +1461,53 @@ tr:hover td {
     gap: 6px;
   }
 }
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+
+/* mobile landscape/portrait adjustments */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-card::after {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .login-card h1 {
+    font-size: 28px;
+    margin-top: 10px;
+  }
+
+  .login-card p {
+    font-size: 14px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+}
+

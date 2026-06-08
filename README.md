@@ -1,1 +1,0 @@
-# Farmer-Market-Price-Comparing-Platform

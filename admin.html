@@ -3,13 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Redirect</title>
-  <meta http-equiv="refresh" content="0; url=admin/">
-  <link rel="canonical" href="admin/">
+  <title>Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- this page sends old admin.html links to the new admin folder -->
-  <p>Redirecting to <a href="admin/">Admin Login</a>...</p>
-  <script>window.location.replace("admin/");</script>
+  <!-- navbar comes from layout.js -->
+  <div id="navbar"></div>
+
+  <main>
+    <!-- login form section -->
+    <section class="login-shell" id="loginSection">
+      <form class="form-card login-card" id="loginForm">
+        <p class="eyebrow">Secure Access</p>
+        <h1>Admin Login</h1>
+        <p>Login to manage crop price records and update market information.</p>
+        <div class="login-help">
+          Demo: <strong>admin</strong> / <strong>admin123</strong>
+        </div>
+        <label>Username
+          <input id="adminUsername" type="text" required autocomplete="username" placeholder="Enter username">
+        </label>
+        <label>Password
+          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
+        </label>
+        <p class="login-error" id="loginError"></p>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- admin panel section -->
+    <section class="app-shell hidden" id="adminSection">
+      <div class="content-area">
+        <div class="page-title">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h1>Manage Crop Price Records</h1>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn secondary" type="button" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- crop record form and table -->
+        <div class="admin-layout">
+          <form class="form-card" id="recordForm">
+            <input type="hidden" id="recordId">
+            <label>Crop Name<input id="cropName" type="text" required placeholder="Eg: Tomato"></label>
+            <label>District<input id="district" type="text" required placeholder="Eg: Colombo"></label>
+            <label>Category
+              <select id="category" required>
+                <option value="Vegetable">Vegetable</option>
+                <option value="Fruit">Fruit</option>
+                <option value="Grain">Grain</option>
+                <option value="Spice">Spice</option>
+              </select>
+            </label>
+            <label>Price Rs/kg<input id="price" type="number" required min="1" placeholder="Eg: 250"></label>
+            <label>Date<input id="date" type="date" required></label>
+            <div class="form-actions">
+              <button class="btn primary" type="submit" id="saveBtn">Add Record</button>
+              <button class="btn secondary" type="button" id="resetBtn">Clear</button>
+            </div>
+            <p class="form-error" id="recordError"></p>
+          </form>
+
+          <div>
+            <div class="admin-search">
+              <input id="adminSearchInput" type="text" placeholder="Search by crop, district, or category..." class="search-input">
+              <select id="adminCategoryFilter" class="filter-select">
+                <option value="">All Categories</option>
+                <option value="Vegetable">Vegetable</option>
+                <option value="Fruit">Fruit</option>
+                <option value="Grain">Grain</option>
+                <option value="Spice">Spice</option>
+              </select>
+              <select id="adminDistrictFilter" class="filter-select">
+                <option value="">All Districts</option>
+              </select>
+              <button type="button" id="clearFiltersBtn" class="filter-clear-btn">Clear</button>
+            </div>
+            <div class="table-card admin-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Crop</th>
+                    <th>District</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="adminPagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer comes from layout.js -->
+  <div id="footer"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
 </body>
 </html>
