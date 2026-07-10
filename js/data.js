@@ -227,11 +227,73 @@
     var toggle = document.querySelector(".nav-toggle");
     var links = document.querySelector(".nav-links");
 
-    if (toggle != null && links != null) {
-      toggle.addEventListener("click", function() {
-        links.classList.toggle("open");
+    if (toggle == null || links == null) {
+      return;
+    }
+
+    // create a backdrop overlay for closing the menu when tapping outside
+    var overlay = document.createElement("div");
+    overlay.className = "nav-overlay";
+    document.body.appendChild(overlay);
+
+    // helper to open the mobile menu
+    function openMenu() {
+      links.classList.add("open");
+      toggle.textContent = "\u2715"; // X icon when open
+      overlay.classList.add("visible");
+      document.body.style.overflow = "hidden";
+    }
+
+    // helper to close the mobile menu
+    function closeMenu() {
+      links.classList.remove("open");
+      toggle.textContent = "\u2630"; // hamburger when closed
+      overlay.classList.remove("visible");
+      document.body.style.overflow = "";
+    }
+
+    // toggle menu on hamburger click
+    toggle.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (links.classList.contains("open")) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    // close menu when tapping the overlay backdrop
+    overlay.addEventListener("click", function() {
+      closeMenu();
+    });
+
+    // close the mobile menu when any nav link is clicked
+    var navLinkElements = links.querySelectorAll("a");
+    for (var i = 0; i < navLinkElements.length; i++) {
+      navLinkElements[i].addEventListener("click", function() {
+        closeMenu();
       });
     }
+
+    // close menu when pressing Escape key
+    document.addEventListener("keydown", function(e) {
+      if (e.key == "Escape" && links.classList.contains("open")) {
+        closeMenu();
+      }
+    });
+
+    // clean up when resizing to desktop viewport
+    var resizeTimer = null;
+    window.addEventListener("resize", function() {
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+      }
+      resizeTimer = setTimeout(function() {
+        if (window.innerWidth > 1024 && links.classList.contains("open")) {
+          closeMenu();
+        }
+      }, 150);
+    });
   }
 
   // helper to animate a single counter (so we dont have closure issues with var)

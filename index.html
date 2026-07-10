@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Farmer Market Price Dashboard</title>
+  <title>Farmer Market Price Comparing Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <!-- common navbar is loaded from layout.js -->
@@ -18,50 +19,15 @@
     <section class="hero">
       <div class="hero-content reveal">
         <p class="eyebrow">Sri Lankan Agriculture Price Intelligence</p>
-        <h1>Farmer Market Price Dashboard</h1>
+        <h1>Farmer Market Price Comparing Dashboard</h1>
         <p class="hero-text">A modern market information platform for checking daily crop prices, comparing district demand, reviewing trends, and supporting smarter selling decisions.</p>
-        <div class="hero-meta">
-          <span>Live-style dashboard</span>
-          <span>District comparison</span>
-          <span>Price trend charts</span>
-        </div>
         <div class="hero-actions">
           <a class="btn primary" href="dashboard.html">View Crop Prices</a>
           <a class="btn secondary" href="comparison.html">Compare Districts</a>
         </div>
       </div>
 
-      <div class="hero-panel reveal delay-1">
-        <div class="market-card">
-          <span class="market-icon">Rs</span>
-          <div>
-            <strong>Market Price Monitor</strong>
-            <p>Daily price signals for vegetables, fruits, grains, and spices.</p>
-          </div>
-        </div>
-        <div class="mini-chart">
-          <span class="bar-1"></span>
-          <span class="bar-2"></span>
-          <span class="bar-3"></span>
-          <span class="bar-4"></span>
-          <span class="bar-5"></span>
-          <span class="bar-6"></span>
-        </div>
-        <div class="price-strip">
-          <span>Tomato</span>
-          <strong>Rs. 310/kg</strong>
-        </div>
-        <div class="price-strip">
-          <span>Carrot</span>
-          <strong>Rs. 260/kg</strong>
-        </div>
-        <div class="district-chips">
-          <span>Colombo</span>
-          <span>Kandy</span>
-          <span>Jaffna</span>
-          <span>Dambulla</span>
-        </div>
-      </div>
+      <img src="assets/images/logo.jpg" alt="Farmer Market Price Comparing Dashboard" class="hero-panel reveal delay-1" style="object-fit:cover;display:block;">
     </section>
 
     <!-- main statistics -->
@@ -108,12 +74,12 @@
           <p>Select a crop and compare prices across districts using a bar chart.</p>
         </a>
         <a class="feature-card" href="trends.html">
-          <span class="feature-icon">TR</span>
+          <span class="feature-icon">TA</span>
           <h3>Trend Analysis</h3>
           <p>Study historical movement with interactive price trend charts.</p>
         </a>
         <a class="feature-card" href="tips.html">
-          <span class="feature-icon">TP</span>
+          <span class="feature-icon">FP</span>
           <h3>Farmer Tips</h3>
           <p>Read practical selling, storage, and planning tips for local farmers.</p>
         </a>

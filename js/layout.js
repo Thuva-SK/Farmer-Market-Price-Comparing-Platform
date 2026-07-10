@@ -59,10 +59,11 @@
       '<header class="site-header">' +
         '<nav class="navbar">' +
           '<a class="brand" href="' + bp + 'index.html">' +
-            '<span class="brand-mark">FM</span>' +
-            '<span>Farmer Market<small>Price Dashboard</small></span>' +
+            '<img class="brand-logo" src="' + bp + 'assets/images/logo.jpg" alt="FMPCD Logo">' +
+            '<span class="brand-full">Farmer Market Price<small>Comparing Dashboard</small></span>' +
+            '<span class="brand-short">FMPCD</span>' +
           "</a>" +
-          '<button class="nav-toggle" type="button" aria-label="Open navigation">Menu</button>' +
+          '<button class="nav-toggle" type="button" aria-label="Open navigation">☰</button>' +
           '<div class="nav-links">' +
             navLink("index.html", "Home") +
             navLink("dashboard.html", "Dashboard") +
@@ -87,8 +88,9 @@
       '<footer class="footer">' +
         '<div class="footer-simple">' +
           '<a class="brand footer-logo" href="' + bp + 'index.html">' +
-            '<span class="brand-mark">FM</span>' +
-            '<span>Farmer Market<small>Price Dashboard</small></span>' +
+            '<img class="brand-logo brand-logo--footer" src="' + bp + 'assets/images/logo.jpg" alt="FMPCD Logo">' +
+            '<span class="brand-full">Farmer Market Price<small>Comparing Dashboard</small></span>' +
+            '<span class="brand-short">FMPCD</span>' +
           "</a>" +
           '<div class="footer-simple-links">' +
             '<a href="' + bp + 'dashboard.html">Dashboard</a>' +
@@ -96,7 +98,7 @@
             '<a href="' + bp + 'trends.html">Trends</a>' +
             '<a href="' + bp + 'tips.html">Tips</a>' +
           "</div>" +
-          '<p>(c) 2026 Farmer Market Price Dashboard. All rights reserved.</p>' +
+          '<p>(c) 2026 Farmer Market Price Comparing Dashboard. All rights reserved.</p>' +
         "</div>" +
       "</footer>";
   }

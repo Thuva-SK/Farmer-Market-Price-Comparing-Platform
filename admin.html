@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
   <!-- navbar comes from layout.js -->
@@ -16,22 +17,100 @@
   <main>
     <!-- login form section -->
     <section class="login-shell" id="loginSection">
-      <form class="form-card login-card" id="loginForm">
-        <p class="eyebrow">Secure Access</p>
-        <h1>Admin Login</h1>
-        <p>Login to manage crop price records and update market information.</p>
-        <div class="login-help">
-          Demo: <strong>admin</strong> / <strong>admin123</strong>
+      <div class="login-split">
+        <!-- left brand panel -->
+        <div class="login-brand">
+          <div class="login-brand-inner">
+            <div class="login-brand-header">
+              <img src="assets/images/logo.jpg" alt="FMPCD Logo" class="login-brand-logo">
+              <div>
+                <h2>Farmer Market<br>Price Comparing Dashboard</h2>
+                <p class="login-brand-sub">FMPCD &mdash; Sri Lanka</p>
+              </div>
+            </div>
+
+            <p class="login-brand-desc">Real-time crop price intelligence across Sri Lanka's provinces. Empowering farmers with data-driven market decisions.</p>
+
+            <!-- key stats -->
+            <div class="login-brand-stats">
+              <div class="login-brand-stat">
+                <span class="login-brand-stat-val">9</span>
+                <span class="login-brand-stat-lbl">Provinces</span>
+              </div>
+              <div class="login-brand-stat">
+                <span class="login-brand-stat-val">8</span>
+                <span class="login-brand-stat-lbl">Crops</span>
+              </div>
+              <div class="login-brand-stat">
+                <span class="login-brand-stat-val">24+</span>
+                <span class="login-brand-stat-lbl">Records</span>
+              </div>
+            </div>
+
+            <!-- feature highlights -->
+            <div class="login-brand-features">
+              <div class="login-brand-feature">
+                <span class="login-brand-feature-icon">☉</span>
+                <div>
+                  <span class="login-brand-feature-title">Live Dashboard</span>
+                  <span class="login-brand-feature-desc">Real-time crop price tracking</span>
+                </div>
+              </div>
+              <div class="login-brand-feature">
+                <span class="login-brand-feature-icon">≡</span>
+                <div>
+                  <span class="login-brand-feature-title">District Compare</span>
+                  <span class="login-brand-feature-desc">Side-by-side price analysis</span>
+                </div>
+              </div>
+              <div class="login-brand-feature">
+                <span class="login-brand-feature-icon">↗</span>
+                <div>
+                  <span class="login-brand-feature-title">Trend Insights</span>
+                  <span class="login-brand-feature-desc">Historical price movement</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- crop category badges -->
+            <div class="login-brand-categories">
+              <span class="login-brand-cat">Vegetables</span>
+              <span class="login-brand-cat">Fruits</span>
+              <span class="login-brand-cat">Grains</span>
+              <span class="login-brand-cat">Spices</span>
+            </div>
+
+            <div class="login-brand-decoration">
+              <span class="login-deco-circle"></span>
+              <span class="login-deco-circle"></span>
+              <span class="login-deco-circle"></span>
+            </div>
+          </div>
+          <p class="login-brand-copy">&copy; 2026 Farmer Market Price Comparing Dashboard</p>
         </div>
-        <label>Username
-          <input id="adminUsername" type="text" required autocomplete="username" placeholder="Enter username">
-        </label>
-        <label>Password
-          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
-        </label>
-        <p class="login-error" id="loginError"></p>
-        <button class="btn primary" type="submit">Login</button>
-      </form>
+
+        <!-- right form panel -->
+        <div class="login-form-panel">
+          <div class="login-form-card">
+            <p class="eyebrow">Secure Access</p>
+            <h1>Sign In</h1>
+            <p class="login-form-desc">Sign in to manage crop price records and update market information.</p>
+            <div class="login-help">
+              Demo: <strong>admin</strong> / <strong>admin123</strong>
+            </div>
+            <form id="loginForm">
+              <label>Username
+                <input id="adminUsername" type="text" required autocomplete="username" placeholder="Enter username">
+              </label>
+              <label>Password
+                <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
+              </label>
+              <p class="login-error" id="loginError"></p>
+              <button class="btn primary" type="submit">Sign In</button>
+            </form>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- admin panel section -->

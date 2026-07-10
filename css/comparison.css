@@ -1,0 +1,11 @@
+/* Comparison page — insight grid */
+.insight-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+
+@media (max-width: 1024px) {
+  .insight-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

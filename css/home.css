@@ -1,0 +1,243 @@
+/* ===================== */
+/* home page — hero       */
+/* ===================== */
+
+.hero {
+  width: min(1280px, calc(100% - 32px));
+  min-height: calc(100vh - 76px);
+  margin: 0 auto;
+  padding: 62px 0 78px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero-content::before {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 6px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--leaf), var(--sun), var(--aqua));
+}
+
+.hero h1 {
+  max-width: 780px;
+  font-size: clamp(44px, 6vw, 82px);
+}
+
+.hero-text {
+  max-width: 650px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hero-meta,
+.district-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-meta {
+  margin-top: 24px;
+}
+
+/* hero right panel image */
+.hero-panel {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(6, 63, 47, 0.22);
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  max-height: 600px;
+  object-fit: cover;
+  display: block;
+}
+
+/* market card inside hero (legacy) */
+.market-card,
+.price-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-soft);
+}
+
+.market-card {
+  justify-content: flex-start;
+}
+
+.market-card p,
+.price-strip span {
+  color: var(--muted);
+  line-height: 1.68;
+}
+
+.market-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: var(--forest);
+  background: linear-gradient(135deg, var(--sun), #d9f99d);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.mini-chart {
+  height: 176px;
+  padding: 22px;
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mini-chart span {
+  flex: 1;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #ffffff, var(--sun));
+  animation: growBar 1s ease both;
+}
+
+.mini-chart .bar-1 { height: 42%; }
+.mini-chart .bar-2 { height: 70%; }
+.mini-chart .bar-3 { height: 54%; }
+.mini-chart .bar-4 { height: 88%; }
+.mini-chart .bar-5 { height: 62%; }
+.mini-chart .bar-6 { height: 76%; }
+
+.district-chips span {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* home responsive overrides */
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 32px;
+  }
+
+  .hero-panel {
+    min-height: 400px;
+    max-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-panel {
+    min-height: 300px;
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding: 32px 0 50px;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-content::before {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-panel {
+    min-height: 300px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 10vw, 44px);
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .hero-content::before {
+    width: 64px;
+    height: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 24px 0 40px;
+    gap: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 9vw, 36px);
+  }
+
+  .hero-text {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero-panel {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: clamp(22px, 8vw, 28px);
+  }
+
+  .hero-panel {
+    min-height: 220px;
+    max-height: 320px;
+  }
+
+  .hero-text {
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .hero-actions {
+    margin-top: 18px;
+  }
+
+  .hero-actions .btn {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
